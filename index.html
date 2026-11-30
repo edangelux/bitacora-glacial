@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>&#8203;</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+html,body{margin:0;height:100%;background:#fff}
+#c{position:fixed;left:0;top:0;width:72px;height:72px}
+#p{display:none;position:fixed;inset:0;place-items:center;background:#fff;font:16px system-ui,sans-serif}
+#p.on{display:grid}
+#p form{display:grid;gap:10px;width:min(80vw,280px)}
+#p input[type=password]{font:16px system-ui;padding:12px 14px;border:2px solid #0B2236;border-radius:12px}
+#p button{font:700 16px system-ui;padding:12px;border:2px solid #0B2236;border-radius:999px;background:#AFE9F3;box-shadow:3px 3px 0 #0B2236}
+#p label{font-size:14px;display:flex;gap:8px;align-items:center;color:#2D5267}
+#p .m{min-height:1.2em;font-size:14px;color:#B4232A}
+</style></head><body>
+<div id="c" aria-hidden="true"></div>
+<div id="p"><form id="f" autocomplete="off"><input id="k" type="password" aria-label="Clave" autocomplete="current-password"><label><input id="r" type="checkbox">Recordar en este celular</label><button>Entrar</button><div class="m" id="m"></div></form></div>
+<script>
+(()=>{const P={"sal":"OaYqSrzxX0EALnC37r/+9w==","iv":"hTZ8SeHl63pq/2Zz","vueltas":600000};
+const te=new TextEncoder(),b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function llave(clave){const base=await crypto.subtle.importKey('raw',te.encode(clave),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(P.sal),iterations:P.vueltas,hash:'SHA-256'},base,{name:'AES-GCM',length:256},true,['decrypt']);}
+async function abrir(key){const r=await fetch('app.enc',{cache:'no-cache'}).catch(()=>caches.match('app.enc'));const datos=new Uint8Array(await r.arrayBuffer());
+ const html=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(P.iv)},key,datos));
+ document.open();document.write(html);document.close();}
+async function guardada(){try{const j=localStorage.getItem('g-k');if(!j)return false;const key=await crypto.subtle.importKey('jwk',JSON.parse(j),{name:'AES-GCM'},true,['decrypt']);await abrir(key);return true;}catch(e){localStorage.removeItem('g-k');return false;}}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+guardada();
+let t=[];document.getElementById('c').addEventListener('pointerdown',()=>{const n=Date.now();t=t.filter(x=>n-x<3000).concat(n);if(t.length>=5){t=[];const p=document.getElementById('p');p.classList.add('on');document.getElementById('k').focus();}});
+document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();const m=document.getElementById('m');m.textContent='';
+ try{const key=await llave(document.getElementById('k').value);
+  if(document.getElementById('r').checked)localStorage.setItem('g-k',JSON.stringify(await crypto.subtle.exportKey('jwk',key)));
+  await abrir(key);}catch(err){m.textContent='Clave incorrecta.';}});
+})();
+</script>
+</body></html>

@@ -1,4 +1,4 @@
-const CACHE = 'glacial-a5551c6a52';
+const CACHE = 'glacial-d6379838db';
 const ARCHIVOS = ['./', './index.html', './app.enc', './manifest.webmanifest', './icono.svg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));

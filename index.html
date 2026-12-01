@@ -19,7 +19,7 @@ html,body{margin:0;height:100%;background:#fff}
 <div id="c" aria-hidden="true"></div>
 <div id="p"><form id="f" autocomplete="off"><input id="k" type="password" aria-label="Clave" autocomplete="current-password"><label><input id="r" type="checkbox">Recordar en este celular</label><button>Entrar</button><div class="m" id="m"></div></form></div>
 <script>
-(()=>{const P={"sal":"9tA1OrtDnQcvTdI1su8IhQ==","iv":"AAKP6QwPxsIZG94y","vueltas":600000};
+(()=>{const P={"sal":"wcHQyOp753Wt6Wd4AQM5Hw==","iv":"rK/G4QEPcG8EmVmF","vueltas":600000};
 const te=new TextEncoder(),b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function llave(clave){const base=await crypto.subtle.importKey('raw',te.encode(clave),'PBKDF2',false,['deriveKey']);
  return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(P.sal),iterations:P.vueltas,hash:'SHA-256'},base,{name:'AES-GCM',length:256},true,['decrypt']);}
